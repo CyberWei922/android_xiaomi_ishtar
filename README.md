@@ -1,20 +1,44 @@
-# Xiaomi 13 Ultra (ishtar)
+Copyright (C) 2025-2026 The LineageOS Project
 
-Evolution X 12.4 / Android 17 device configuration, ported from the LineageOS
-Xiaomi 13 Pro (nuwa) lineage-24.0 tree at `8e2b6ca4375919035587115189760eed64f14b8d`.
-The device-specific configuration is based on the November 27 ishtar 12.4
-sources, using the rootless candidate board configuration.
+Device configuration for Xiaomi 13 Ultra
+=========================================
 
-Place this repository at `device/xiaomi/ishtar`. The matching build uses the
-project’s modified SM8550 common tree, kernel, modules, DTS, platform patches
-and both the ishtar and ishtar-camera vendor trees. The device extraction list
-targets `OS3.0.307.0.WMACNXM`. The separate camera vendor package is an
-additional input. The product is `lineage_ishtar-userdebug`.
+[English](README.md) | [简体中文](README_zh-CN.md)
 
-Ishtar is built without built-in eUICC support. The Xiaomi 13 Ultra global
-specification lists two physical nano-SIM slots and Xiaomi does not list this
-model in its eSIM compatibility list. No eUICC package, permission,
-capability declaration, slot mapping, or region-specific hiding rule is
-included. The common tree skips its legacy eUICC switcher when
-`ISHTAR_NO_EUICC` is set, and the Ishtar vendor manifest no longer selects the
-Google LPA package.
+The Xiaomi 13 Ultra (codenamed _"ishtar"_) is a high-end smartphone from Xiaomi.
+
+It was released in April 2023.
+
+## Device specifications
+
+Basic   | Spec Sheet
+-------:|:-------------------------
+Platform | Snapdragon® 8 Gen 2 (SM8550)
+RAM & Storage | 256GB/12GB RAM, 512GB/16GB RAM, 1TB/16GB RAM
+Shipped Android Version | Android 13
+Battery | Li-Po 5000 mAh, non-removable (a 5500 mAh replacement battery sold in China is also supported)
+Display | 6.73″, LTPO 120Hz, 3200x1440 (~522 ppi)
+Rear camera | 50MP wide, 50MP ultra wide, 50MP 3.2x telephoto, 50MP 5x periscope telephoto
+Front camera | 32MP
+
+## Tree overview
+
+Device tree for Evolution X 12.4 (Android 17), ported from the LineageOS
+Xiaomi 13 Pro (`nuwa`) tree. It builds on `device/xiaomi/sm8550-common`, uses
+proprietary files from `OS3.0.307.0.WMACNXM`, and declares its repository
+dependencies in `evolution.dependencies`. The product is `lineage_ishtar`.
+
+Main differences from `nuwa`:
+
+- **SIM**: two physical nano-SIM slots, no built-in eUICC (`ISHTAR_NO_EUICC`).
+- **Hardware**: ST NFC (`stm_nfc_i2c`), PM8008 regulator and VL53L5 ToF modules,
+  Goodix under-display fingerprint, Cirrus/WCD audio routing.
+- **Display and battery**: dual ambient light sensor (`LineageResIshtar`),
+  AOD brightness tables, 5000 mAh power profile with an automatic 5500 mAh
+  overlay (`FrameworkResOverlayIshtarProBatt`, selected by
+  `ro.boot.batt_capa_pro`), Wi-Fi PNO scan support.
+- **Camera and media**: bundled MiuiCamera with its own SELinux domain,
+  Aperture camera ID mapping, SAT RAW and OIS Hall wake blob fixups,
+  Dolby Vision Codec2 HEVC recording.
+- **Thermal**: scene-aware Normal/MGAME profile switching with staged GPU
+  frequency ceilings, see [thermal/README.md](thermal/README.md).
