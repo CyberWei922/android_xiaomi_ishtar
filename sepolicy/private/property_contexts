@@ -1,1 +1,3 @@
 vendor.camera.aux.publicids u:object_r:camera2_extensions_prop:s0 exact string
+sys.ishtar.thermal.profile u:object_r:ishtar_thermal_profile_prop:s0 exact enum 0 19
+sys.ishtar.thermal.daemon_generation u:object_r:ishtar_thermal_lifecycle_prop:s0 exact int

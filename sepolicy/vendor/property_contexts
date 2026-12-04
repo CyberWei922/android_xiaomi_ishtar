@@ -20,3 +20,4 @@ ro.vendor.oem.imei2 u:object_r:vendor_radio_prop:s0 exact string
 ro.vendor.oem.meid u:object_r:vendor_radio_prop:s0 exact string
 ro.vendor.oem.ctacode u:object_r:vendor_radio_prop:s0 exact string
 persist.vendor.oem.cta_code u:object_r:vendor_radio_prop:s0 exact string
+ro.vendor.thermal.default_profile u:object_r:vendor_ishtar_thermal_default_prop:s0 exact enum 0 19

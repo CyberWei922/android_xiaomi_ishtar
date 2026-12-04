@@ -1,0 +1,3 @@
+get_prop(vendor_init, ishtar_thermal_profile_prop)
+get_prop(vendor_init, vendor_ishtar_thermal_default_prop)
+set_prop(vendor_init, vendor_ishtar_thermal_default_prop)

@@ -1,0 +1,2 @@
+# A system-owned request, readable by vendor init but not writable by vendor apps.
+system_restricted_prop(ishtar_thermal_profile_prop)

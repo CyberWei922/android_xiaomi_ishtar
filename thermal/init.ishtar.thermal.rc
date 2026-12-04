@@ -1,0 +1,9 @@
+# Copyright (C) 2026 The Ishtar Device Project
+# SPDX-License-Identifier: Apache-2.0
+
+on property:sys.ishtar.thermal.profile=0
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
+
+# IshtarThermalService checks the daemon state before publishing MGAME.
+on property:sys.ishtar.thermal.profile=19 && property:sys.boot_completed=1
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 19

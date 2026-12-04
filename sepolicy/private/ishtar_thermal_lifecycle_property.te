@@ -1,0 +1,3 @@
+# Init owns the daemon-generation signal; system_server only consumes it.
+system_internal_prop(ishtar_thermal_lifecycle_prop)
+neverallow { domain -init } ishtar_thermal_lifecycle_prop:property_service set;

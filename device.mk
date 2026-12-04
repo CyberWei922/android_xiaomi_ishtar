@@ -56,6 +56,10 @@ PRODUCT_COPY_FILES += \
 # Match Camera navigation background to its bottom panel, with the gesture handle retained.
 PRODUCT_PACKAGES += IshtarCameraNavigationOverlay
 
+# Device-owned daily/game thermal scene selection and staged GPU profiles.
+# Included before ishtar-vendor.mk so first-match deduplication selects these profiles.
+include device/xiaomi/ishtar/thermal/device-thermal.mk
+
 # Inherit from xiaomi sm8550-common
 $(call inherit-product, device/xiaomi/sm8550-common/common.mk)
 

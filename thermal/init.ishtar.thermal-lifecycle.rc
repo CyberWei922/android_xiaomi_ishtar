@@ -1,0 +1,19 @@
+# Copyright (C) 2026 The Ishtar Device Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Kept on system_ext so core init, not vendor_init, reads its private debug identity.
+# Both predicates can trigger this action, independent of init's update order.
+on property:init.svc_debug_pid.mi_thermald=* && property:init.svc.mi_thermald=running
+    setprop sys.ishtar.thermal.daemon_generation ${init.svc_debug_pid.mi_thermald}
+
+on property:sys.boot_completed=1 && property:init.svc.mi_thermald=running
+    setprop sys.ishtar.thermal.daemon_generation ${init.svc_debug_pid.mi_thermald}
+
+on property:init.svc.mi_thermald=stopped
+    setprop sys.ishtar.thermal.daemon_generation 0
+
+on property:init.svc.mi_thermald=restarting
+    setprop sys.ishtar.thermal.daemon_generation 0
+
+on property:init.svc.mi_thermald=stopping
+    setprop sys.ishtar.thermal.daemon_generation 0
