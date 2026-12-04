@@ -1,0 +1,10 @@
+# The ishtar camera provider serves post-processing, QuickCamera and AON.
+hal_server_domain(hal_camera_default, vendor_hal_camerapostproc_xiaomi)
+hal_server_domain(hal_camera_default, hal_quickcamera)
+type vendor_aon_camera_service, service_manager_type, hal_service_type;
+add_service(hal_camera_default, vendor_aon_camera_service)
+
+# VL53L5 ranging: ioctl group 'p', commands 1 through 11.
+type vendor_stmvl53l5_device, dev_type;
+allow hal_camera_default vendor_stmvl53l5_device:chr_file { getattr open read write ioctl };
+allowxperm hal_camera_default vendor_stmvl53l5_device:chr_file ioctl { 0x7001-0x700b };

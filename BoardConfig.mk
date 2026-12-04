@@ -9,19 +9,30 @@ DEVICE_PATH := device/xiaomi/ishtar
 # Inherit from xiaomi sm8550-common
 include device/xiaomi/sm8550-common/BoardConfigCommon.mk
 
+# NFC
+TARGET_KERNEL_EXT_MODULES := $(filter-out nxp/opensource/driver,$(TARGET_KERNEL_EXT_MODULES))
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out nxp-nci.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
+
 # Display
 TARGET_SCREEN_DENSITY := 560
 
 # Kernel
+TARGET_KERNEL_EXT_MODULES += \
+	st/opensource/driver
+
 BOARD_VENDOR_KERNEL_MODULES_LOAD += \
-	cs35l41_dlkm.ko \
+	stm_nfc_i2c.ko \
 	goodix_fod.ko \
-	fts_touch_spi.ko
+	fts_touch_spi.ko \
+	qcom_pm8008-regulator.ko \
+	stmvl53l5.ko
 
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
+	qcom_pm8008-regulator.ko \
 	fts_touch_spi.ko
 
 BOOT_KERNEL_MODULES += \
+	qcom_pm8008-regulator.ko \
 	fts_touch_spi.ko
 
 # Properties

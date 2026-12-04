@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# MTService outputs from the .307 libmt@1.3 client
+persist.vendor.sys.pay.widevine u:object_r:vendor_ishtar_mtd_status_prop:s0 exact string
+vendor.sys.rpmb_state u:object_r:vendor_ishtar_mtd_status_prop:s0 exact string
+persist.vendor.sys.provision.status u:object_r:vendor_ishtar_mtd_status_prop:s0 exact string
+vendor.sys.feature_state u:object_r:vendor_ishtar_mtd_status_prop:s0 exact string
+persist.vendor.sys.rkp.status u:object_r:vendor_ishtar_mtd_status_prop:s0 exact string
+persist.vendor.sys.attestation.status u:object_r:vendor_ishtar_mtd_status_prop:s0 exact string
+
+vendor.sys.thermal.bcl.boot_completed u:object_r:vendor_thermal_normal_prop:s0 exact string
+
+# Exact OEM properties published by libxiaomi_qcril
+ro.vendor.oem.sno u:object_r:vendor_radio_prop:s0 exact string
+ro.vendor.oem.psno u:object_r:vendor_radio_prop:s0 exact string
+ro.vendor.oem.imei u:object_r:vendor_radio_prop:s0 exact string
+ro.vendor.oem.imei1 u:object_r:vendor_radio_prop:s0 exact string
+ro.vendor.oem.imei2 u:object_r:vendor_radio_prop:s0 exact string
+ro.vendor.oem.meid u:object_r:vendor_radio_prop:s0 exact string
+ro.vendor.oem.ctacode u:object_r:vendor_radio_prop:s0 exact string
+persist.vendor.oem.cta_code u:object_r:vendor_radio_prop:s0 exact string

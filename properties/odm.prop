@@ -6,8 +6,12 @@ vendor.display.disable_3d_adaptive_tm=0
 persist.sys.miui_resolution=1440x3200
 
 # Fingerprint
-persist.vendor.sys.fp.fod.location.X_Y=597,2418
+persist.vendor.sys.fp.fod.location.X_Y=720,2541
 persist.vendor.sys.fp.fod.size.width_height=246,246
 
 # USB
 vendor.usb.product_string=Xiaomi 13 Ultra
+
+# NFC
+ro.hardware.nfc=ST_NFC
+ro.vendor.se.chip.model=ST54K

@@ -12,6 +12,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/mixer_paths_kalama_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/mixer_paths_kalama_mtp.xml \
     $(LOCAL_PATH)/audio/resourcemanager_kalama_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/resourcemanager_kalama_mtp.xml
 
+# Haptics
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/ishtar/proprietary/vendor/etc/vibrator/effect_0.bin:$(TARGET_COPY_OUT_VENDOR)/etc/vibrator/primitive_effect_1.bin \
+    vendor/xiaomi/ishtar/proprietary/vendor/etc/vibrator/effect_2.bin:$(TARGET_COPY_OUT_VENDOR)/etc/vibrator/primitive_effect_7.bin
+
 # Overlay
 PRODUCT_PACKAGES += \
     ApertureOverlayIshtar \
@@ -29,6 +34,10 @@ PRODUCT_PACKAGES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
+
+# FTS is probed in first stage, before the modem firmware partition is mounted.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/ishtar/proprietary/odm/firmware/st_fts_m1.ftb:recovery/root/lib/firmware/st_fts_m1.ftb
 
 # Inherit from xiaomi sm8550-common
 $(call inherit-product, device/xiaomi/sm8550-common/common.mk)

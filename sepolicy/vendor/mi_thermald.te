@@ -1,0 +1,5 @@
+# Copyright (C) 2026 CyberWei922
+# SPDX-License-Identifier: Apache-2.0
+
+# The .307 daemon changes ownership and mode on its thermal data files.
+allow mi_thermald self:capability { chown fowner };

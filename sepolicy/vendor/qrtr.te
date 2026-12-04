@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# init.sm8550.rc starts qrtr-lookup and creates its output directory.
+type vendor_qrtr_lookup_data_file, file_type, data_file_type;
+allow vendor_qrtr vendor_qrtr_lookup_data_file:dir { getattr search write add_name };
+allow vendor_qrtr vendor_qrtr_lookup_data_file:file { create open write setattr };

@@ -1,0 +1,11 @@
+# ITidaService uses IMTService to communicate with the trusted application.
+type vendor_tida, domain;
+type vendor_tida_exec, exec_type, vendor_file_type, file_type;
+type vendor_tida_hwservice, hwservice_manager_type, protected_hwservice;
+hal_attribute(xiaomi_tida)
+init_daemon_domain(vendor_tida)
+hal_server_domain(vendor_tida, hal_xiaomi_tida)
+hwbinder_use(vendor_tida)
+hal_attribute_hwservice(hal_xiaomi_tida, vendor_tida_hwservice)
+hal_client_domain(vendor_tida, hal_xiaomi_mtd)
+binder_call(vendor_tida, vendor_mtd)

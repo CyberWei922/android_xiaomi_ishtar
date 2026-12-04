@@ -1,3 +1,6 @@
+## All firmware image files from this list,
+## are taken from ishtar-ota_full-OS3.0.307.0.WMACNXM-user-16.0
+
 abl.img;AB
 aop.img;AB
 aop_config.img;AB
