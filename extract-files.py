@@ -22,6 +22,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/xiaomi/ishtar',
     'device/xiaomi/sm8550-common',
     'hardware/qcom-caf/sm8550',
     'hardware/xiaomi',
@@ -75,7 +76,7 @@ blob_fixups: blob_fixups_user_type = {
 }
 
 module = ExtractUtilsModule(
-    'nuwa',
+    'ishtar',
     'xiaomi',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
