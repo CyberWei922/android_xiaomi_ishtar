@@ -10,6 +10,7 @@
 /vendor/lib64/libc\+\+_shared\.so u:object_r:vendor_public_lib_file:s0
 
 # Dolby Codec2 and under-display light compensation
+/vendor/bin/hw/dolbycodec2 u:object_r:vendorcodec_exec:s0
 /odm/bin/hw/vendor\.xiaomi\.sensor\.citsensorservice@2\.0-service u:object_r:vendor_ishtar_als_exec:s0
 
 # Services installed by the matching common vendor image

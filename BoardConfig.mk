@@ -9,6 +9,10 @@ DEVICE_PATH := device/xiaomi/ishtar
 # Inherit from xiaomi sm8550-common
 include device/xiaomi/sm8550-common/BoardConfigCommon.mk
 
+# Dolby Vision recording
+DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/media/manifest_dolby_vision.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/media/framework_compatibility_matrix.xml
+
 # NFC
 TARGET_KERNEL_EXT_MODULES := $(filter-out nxp/opensource/driver,$(TARGET_KERNEL_EXT_MODULES))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out nxp-nci.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))

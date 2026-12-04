@@ -70,6 +70,12 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # .307 constructs GraphicBuffer with a 256-byte allocation. The ishtar
+    # Android 17 vendor libui needs 3376 bytes for the same constructor.
+    'vendor/lib64/c2.dolby.hevc.enc.so': blob_fixup()
+        .sig_replace('00 20 80 52 03 42 00 94 A4 0F 7E 29', '00 A6 81 52'),
+    'vendor/lib64/c2.dolby.client.so': blob_fixup()
+        .add_needed('libcodec2_hidl_compat_ishtar.so'),
     'vendor/lib64/libsnpe_config.so': blob_fixup()
         .add_needed('liblog.so'),
     'odm/lib64/libmorpho_ubwc.so': blob_fixup()
