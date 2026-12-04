@@ -1083,6 +1083,7 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.sdsr.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.sr.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.supermoon.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.tsskinbeautifier.so|0a96af8caa27463d7e01a13b845c0d107868fd10
+# Wide OIS Hall wake: exact .307 blob fixup in camera/hall_wake_fix.py
 odm/lib64/hw/camera.qcom.so
 odm/lib64/hw/camera.xiaomi.so
 odm/lib64/hw/com.qti.chi.offline.so

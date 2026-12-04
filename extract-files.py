@@ -5,6 +5,7 @@
 #
 
 import extract_utils.tools
+from camera.hall_wake_fix import extract_fixup as fixup_camera_hall_wake
 
 
 from extract_utils.fixups_blob import (
@@ -21,6 +22,35 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+
+def fixup_camera_sat_raw_aspect(ctx, file, file_path, *args, **kwargs):
+    """Keep rear SAT RAW inputs at active-array4:3 for mixed-aspect outputs."""
+    import hashlib
+    from pathlib import Path
+
+    target = 'odm/etc/camera/xiaomi/mivivendorstreamconfig.json'
+    if (file.src, file.dst) != (target, target):
+        raise ValueError('Refusing non-target SAT RAW configuration')
+    path = Path(file_path)
+    original = path.read_bytes()
+    digest = hashlib.sha256(original).hexdigest()
+    patched_sha = '859183f21b04c86dce423e7f6b0d02f6e55ec11ab5fec8bd9480c4b600e14a3d'
+    if digest == patched_sha:
+        return
+    original_sha = '964742647c0f571bc182ee56477761cd412b3f2358be11171eccc237a8e585a3'
+    if digest != original_sha:
+        raise ValueError('Refusing unrecognized SAT RAW configuration SHA256')
+
+    # Only CameraUser0 / VendorOpMode0x9002 / LensFacing0: four physical
+    # roles in RAW10 and RAW16. All other profiles and bytes are preserved.
+    result = original
+    for offset in reversed((811, 1161, 1512, 1867, 2224, 2574, 2925, 3278)):
+        if original[offset:offset + 3] != b'0.0':
+            raise ValueError('SAT RAW ratio token did not match')
+        result = result[:offset] + b'1.3333333333333333' + result[offset + 3:]
+    if hashlib.sha256(result).hexdigest() != patched_sha:
+        raise ValueError('SAT RAW output did not match the verified candidate')
+    path.write_bytes(result)
 
 namespace_imports = [
     'device/xiaomi/ishtar',
@@ -44,6 +74,12 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('liblog.so'),
     'odm/lib64/libmorpho_ubwc.so': blob_fixup()
         .clear_symbol_version('AHardwareBuffer_describe'),
+    # Keep the rear SAT source field of view consistent with CamX negotiation.
+    'odm/etc/camera/xiaomi/mivivendorstreamconfig.json': blob_fixup()
+        .call(fixup_camera_sat_raw_aspect, need_tmp_dir=False),
+    # Restore the wide OIS soft-park state before first Hall polling.
+    'odm/lib64/hw/camera.qcom.so': blob_fixup()
+        .call(fixup_camera_hall_wake, need_tmp_dir=False),
     # The stock CIT client uses ClientImplGet, absent from the source-built
     # system-wide display client. Keep a separately named stock client for ALS.
     'odm/lib64/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so': blob_fixup()

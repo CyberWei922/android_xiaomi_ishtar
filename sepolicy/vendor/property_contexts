@@ -9,6 +9,7 @@ persist.vendor.sys.rkp.status u:object_r:vendor_ishtar_mtd_status_prop:s0 exact 
 persist.vendor.sys.attestation.status u:object_r:vendor_ishtar_mtd_status_prop:s0 exact string
 
 vendor.sys.thermal.bcl.boot_completed u:object_r:vendor_thermal_normal_prop:s0 exact string
+vendor.miui.vcamera.state u:object_r:vendor_camera_prop:s0 exact string
 
 # Exact OEM properties published by libxiaomi_qcril
 ro.vendor.oem.sno u:object_r:vendor_radio_prop:s0 exact string

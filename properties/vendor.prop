@@ -9,3 +9,9 @@ vendor.audio.feature.fluence.enable=true
 
 # Fingerprint
 persist.vendor.fingerprint.sensor_location=720|2541|123
+
+# Standard camera IDs visible to ordinary Camera2 clients.
+vendor.camera.aux.publicids=0,1,2,3,4,5
+
+# Reserve the OEM private camera IDs for its native camera pipeline.
+vendor.camera.aux.packagelist=com.android.camera
