@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Use the rear ambient light sensor together with the front sensor. -->
+    <bool name="config_brightness_useassistsensor">true</bool>
+
+    <!-- Absolute brightening curve from the stock ishtar brightness configuration. -->
+    <array name="config_ishtarAmbientBrighteningLux">
+        <item>0</item>
+        <item>3</item>
+        <item>4</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>15</item>
+        <item>30</item>
+        <item>600</item>
+        <item>1677.4</item>
+        <item>2000</item>
+        <item>2500</item>
+        <item>3000</item>
+        <item>8500</item>
+    </array>
+    <array name="config_ishtarAmbientBrighteningThresholds">
+        <item>2</item>
+        <item>6</item>
+        <item>8.51</item>
+        <item>13.66</item>
+        <item>14.84</item>
+        <item>15.46</item>
+        <item>17.22</item>
+        <item>28.44</item>
+        <item>160</item>
+        <item>992.58</item>
+        <item>3000</item>
+        <item>4038.77</item>
+        <item>5738.77</item>
+        <item>7538.77</item>
+        <item>13038.8</item>
+    </array>
+
+    <!-- Absolute darkening curve from the stock ishtar brightness configuration. -->
+    <array name="config_ishtarAmbientDarkeningLux">
+        <item>0</item>
+        <item>1</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>30</item>
+        <item>199</item>
+        <item>200</item>
+        <item>360</item>
+        <item>600</item>
+        <item>1010.47</item>
+        <item>3000</item>
+        <item>20000</item>
+    </array>
+    <array name="config_ishtarAmbientDarkeningThresholds">
+        <item>0</item>
+        <item>0.32</item>
+        <item>3.53</item>
+        <item>3.8</item>
+        <item>4.1</item>
+        <item>4.45</item>
+        <item>4.82</item>
+        <item>5.2</item>
+        <item>5.58</item>
+        <item>6.05</item>
+        <item>6.9</item>
+        <item>15.83</item>
+        <item>34.31</item>
+        <item>41.39</item>
+        <item>45.34</item>
+        <item>216.99</item>
+        <item>600</item>
+        <item>2052.56</item>
+        <item>10012</item>
+    </array>
+
+    <item name="config_ishtarAmbientSmallBrighteningRatio" format="float" type="dimen">0.6</item>
+
+    <integer name="config_ishtarAmbientSmallBrighteningDebounce">5000</integer>
+</resources>

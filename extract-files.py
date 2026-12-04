@@ -44,6 +44,10 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('liblog.so'),
     'odm/lib64/libmorpho_ubwc.so': blob_fixup()
         .clear_symbol_version('AHardwareBuffer_describe'),
+    # The stock CIT client uses ClientImplGet, absent from the source-built
+    # system-wide display client. Keep a separately named stock client for ALS.
+    'odm/lib64/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so': blob_fixup()
+        .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.als.so'),
     (
         'odm/etc/camera/enhance_motiontuning.xml',
         'odm/etc/camera/night_motiontuning.xml',

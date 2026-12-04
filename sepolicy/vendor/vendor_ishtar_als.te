@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Under-display ALS combines display content, brightness and sensor samples.
+type vendor_ishtar_als, domain;
+type vendor_ishtar_als_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_ishtar_als)
+
+type vendor_ishtar_als_hwservice, hwservice_manager_type, protected_hwservice;
+hwbinder_use(vendor_ishtar_als)
+add_hwservice(vendor_ishtar_als, vendor_ishtar_als_hwservice)
+allow surfaceflinger vendor_ishtar_als_hwservice:hwservice_manager find;
+binder_call(surfaceflinger, vendor_ishtar_als)
+
+allow vendor_ishtar_als fwk_sensor_hwservice:hwservice_manager find;
+binder_call(vendor_ishtar_als, sensor_service_server)
+binder_call(sensor_service_server, vendor_ishtar_als)
+
+# CIT's display client reads back the display buffer via the graphics HALs.
+vndbinder_use(vendor_ishtar_als)
+allow vendor_ishtar_als vendor_qdisplay_service:service_manager find;
+hal_client_domain(vendor_ishtar_als, hal_graphics_composer)
+hal_client_domain(vendor_ishtar_als, hal_graphics_allocator)
+allow vendor_ishtar_als dmabuf_system_heap_device:chr_file r_file_perms;
+allow vendor_ishtar_als vendor_displayfeature_device:chr_file { getattr open read ioctl };
+allowxperm vendor_ishtar_als vendor_displayfeature_device:chr_file ioctl { 0x4407 0x4408 };
+r_dir_file(vendor_ishtar_als, vendor_sysfs_graphics)
+r_dir_file(vendor_ishtar_als, vendor_sysfs_displayfeature)
+get_prop(vendor_ishtar_als, vendor_display_prop)
+set_prop(vendor_ishtar_als, vendor_sensors_prop)
+
+# SSC/QMI transport and calibration inputs
+allow vendor_ishtar_als self:{ socket qipcrtr_socket } create_socket_perms;
+allowxperm vendor_ishtar_als self:{ socket qipcrtr_socket } ioctl msm_sock_ipc_ioctls;
+allowxperm vendor_ishtar_als self:qipcrtr_socket ioctl msm_sock_qrtr_ioctls;
+allow vendor_ishtar_als mnt_vendor_file:dir search;
+r_dir_file(vendor_ishtar_als, vendor_persist_sensors_file)

@@ -36,6 +36,8 @@ BOOT_KERNEL_MODULES += \
 	fts_touch_spi.ko
 
 # Properties
+# Framework-owned properties must be loaded from the system partition.
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/properties/platform-system.prop
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 

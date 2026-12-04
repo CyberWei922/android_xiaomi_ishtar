@@ -25,6 +25,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     ApertureOverlayIshtar \
     FrameworkResOverlayIshtar \
+    FrameworkResOverlayIshtarProBatt \
+    LineageResIshtar \
     SettingsOverlayIshtar \
     SettingsProviderResIshtar \
     SystemUIOverlayIshtar \
