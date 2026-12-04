@@ -1,0 +1,7 @@
+# Copyright (C) 2026 CyberWei922
+# SPDX-License-Identifier: Apache-2.0
+
+# The camera provider hosts IBGService. Only the camera app needs this client.
+hal_client_domain(ishtar_miui_camera_app, vendor_hal_camerapostproc_xiaomi)
+get_prop(ishtar_miui_camera_app, vendor_camera_sensor_prop)
+get_prop(ishtar_miui_camera_app, vendor_camera_p3enable_prop)

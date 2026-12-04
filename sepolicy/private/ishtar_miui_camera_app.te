@@ -1,0 +1,17 @@
+# Copyright (C) 2026 CyberWei922
+# SPDX-License-Identifier: Apache-2.0
+
+typeattribute ishtar_miui_camera_app coredomain;
+app_domain(ishtar_miui_camera_app)
+
+# System APIs used by the bundled camera and media recorder.
+allow ishtar_miui_camera_app {
+    app_api_service
+    system_api_service
+    cameraserver_service
+    audioserver_service
+    mediaserver_service
+    mediaextractor_service
+    mediadrmserver_service
+    mediametrics_service
+}:service_manager find;

@@ -36,6 +36,7 @@ BOOT_KERNEL_MODULES += \
 	fts_touch_spi.ko
 
 # Properties
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/properties/camera-system.prop
 # Framework-owned properties must be loaded from the system partition.
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/properties/platform-system.prop
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
@@ -47,4 +48,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # Inherit from the proprietary version
 include vendor/xiaomi/ishtar/BoardConfigVendor.mk
 
+# Keep this system camera application's type exported to its narrow vendor clients.
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

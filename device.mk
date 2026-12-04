@@ -41,12 +41,22 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
+# Initial camera preferences for new users.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/ishtar-camera-preferred.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/preferred-apps/ishtar-camera.xml
+
 # FTS is probed in first stage, before the modem firmware partition is mounted.
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/ishtar/proprietary/odm/firmware/st_fts_m1.ftb:recovery/root/lib/firmware/st_fts_m1.ftb
+
+# Match Camera navigation background to its bottom panel, with the gesture handle retained.
+PRODUCT_PACKAGES += IshtarCameraNavigationOverlay
 
 # Inherit from xiaomi sm8550-common
 $(call inherit-product, device/xiaomi/sm8550-common/common.mk)
 
 # Inherit from the proprietary version
 $(call inherit-product, vendor/xiaomi/ishtar/ishtar-vendor.mk)
+
+# Owner-accepted MIUI camera03 native integration.
+$(call inherit-product, vendor/xiaomi/ishtar-camera/camera.mk)

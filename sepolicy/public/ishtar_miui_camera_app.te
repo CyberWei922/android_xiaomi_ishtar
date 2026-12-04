@@ -1,0 +1,5 @@
+# Copyright (C) 2026 CyberWei922
+# SPDX-License-Identifier: Apache-2.0
+
+# The vendor camera HAL grants its client interface to this package's domain.
+type ishtar_miui_camera_app, domain;
