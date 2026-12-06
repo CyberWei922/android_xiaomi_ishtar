@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edge_touch_title">曲面屏边缘防误触</string>
+    <string name="edge_touch_summary">抑制曲面屏左右边缘的握持误触</string>
+    <string name="edge_touch_enable_title">开启边缘防误触</string>
+    <string name="edge_touch_area_title">防误触区域宽度</string>
+    <string name="edge_touch_level_light">窄</string>
+    <string name="edge_touch_level_max">宽</string>
+    <string name="edge_touch_footer">通过触控芯片固件抑制曲面屏左右边缘的握持误触。拖动滑块时，屏幕左右两侧会实时高亮显示实际的防误触覆盖宽度。</string>
+
+    <string-array name="edge_touch_area_entries">
+        <item>轻度（20 px）</item>
+        <item>标准（30 px）</item>
+        <item>强力（45 px）</item>
+        <item>极致（60 px）</item>
+    </string-array>
+</resources>

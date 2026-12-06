@@ -1,0 +1,3 @@
+# Curved-edge mistouch prevention sysfs nodes (ST FTS SPI)
+genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable u:object_r:vendor_sysfs_touch:s0
+genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area u:object_r:vendor_sysfs_touch:s0

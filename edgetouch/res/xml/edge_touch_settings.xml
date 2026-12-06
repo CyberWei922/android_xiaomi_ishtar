@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/edge_touch_title">
+
+    <org.evolutionx.ishtar.edgetouch.EdgeTouchPreviewPreference
+        android:key="edge_touch_preview" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="edge_touch_enable"
+        android:persistent="false"
+        android:title="@string/edge_touch_enable_title"
+        android:defaultValue="true" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="edge_touch_area"
+        android:persistent="false"
+        android:title="@string/edge_touch_area_title"
+        android:min="0"
+        android:max="3"
+        settings:textStart="@string/edge_touch_level_light"
+        settings:textEnd="@string/edge_touch_level_max" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="edge_touch_footer"
+        android:title="@string/edge_touch_footer"
+        android:selectable="false" />
+</PreferenceScreen>

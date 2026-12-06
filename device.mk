@@ -60,6 +60,9 @@ PRODUCT_PACKAGES += IshtarCameraNavigationOverlay
 # Included before ishtar-vendor.mk so first-match deduplication selects these profiles.
 include device/xiaomi/ishtar/thermal/device-thermal.mk
 
+# Curved-edge mistouch prevention settings and vendor_init hook.
+include device/xiaomi/ishtar/edgetouch/device-edgetouch.mk
+
 # Inherit from xiaomi sm8550-common
 $(call inherit-product, device/xiaomi/sm8550-common/common.mk)
 

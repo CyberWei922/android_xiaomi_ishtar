@@ -1,0 +1,2 @@
+get_prop(vendor_init, ishtar_edgetouch_prop)
+allow vendor_init vendor_sysfs_touch:file rw_file_perms;

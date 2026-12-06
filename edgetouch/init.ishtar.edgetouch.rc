@@ -1,0 +1,43 @@
+# Copyright (C) 2026 The Ishtar Device Project
+# SPDX-License-Identifier: Apache-2.0
+
+on boot
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 1
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 30
+
+on property:persist.sys.ishtar.edgetouch.enable=0
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 0
+
+on property:persist.sys.ishtar.edgetouch.enable=1
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 1
+
+on property:persist.sys.ishtar.edgetouch.area=20
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 20
+
+on property:persist.sys.ishtar.edgetouch.area=30
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 30
+
+on property:persist.sys.ishtar.edgetouch.area=45
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 45
+
+on property:persist.sys.ishtar.edgetouch.area=60
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 60
+
+on property:sys.ishtar.edgetouch.sync=* && property:persist.sys.ishtar.edgetouch.enable=0
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 0
+
+on property:sys.ishtar.edgetouch.sync=* && property:persist.sys.ishtar.edgetouch.enable=1 && property:persist.sys.ishtar.edgetouch.area=20
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 1
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 20
+
+on property:sys.ishtar.edgetouch.sync=* && property:persist.sys.ishtar.edgetouch.enable=1 && property:persist.sys.ishtar.edgetouch.area=30
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 1
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 30
+
+on property:sys.ishtar.edgetouch.sync=* && property:persist.sys.ishtar.edgetouch.enable=1 && property:persist.sys.ishtar.edgetouch.area=45
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 1
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 45
+
+on property:sys.ishtar.edgetouch.sync=* && property:persist.sys.ishtar.edgetouch.enable=1 && property:persist.sys.ishtar.edgetouch.area=60
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_enable 1
+    write /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi1/spi1.0/grip_area 60

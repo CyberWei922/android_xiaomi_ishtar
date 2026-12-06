@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edge_touch_title">Curved edge mistouch prevention</string>
+    <string name="edge_touch_summary">Suppress accidental touches along the curved screen edges</string>
+    <string name="edge_touch_enable_title">Use edge mistouch prevention</string>
+    <string name="edge_touch_area_title">Edge suppression width</string>
+    <string name="edge_touch_level_light">Narrow</string>
+    <string name="edge_touch_level_max">Wide</string>
+    <string name="edge_touch_footer">Uses the touch controller firmware to suppress accidental palm touches along the curved edges. Drag the slider to preview the active edge width on both sides of the screen.</string>
+
+    <string-array name="edge_touch_area_entries">
+        <item>Light (20 px)</item>
+        <item>Standard (30 px)</item>
+        <item>Strong (45 px)</item>
+        <item>Maximum (60 px)</item>
+    </string-array>
+</resources>

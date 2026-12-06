@@ -1,0 +1,2 @@
+# System-owned curved-edge mistouch prevention settings, readable by vendor_init.
+system_restricted_prop(ishtar_edgetouch_prop)
