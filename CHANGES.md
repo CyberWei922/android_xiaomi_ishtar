@@ -5,7 +5,7 @@ This document summarizes the functional differences between this device tree and
 - **Upstream baseline:** `LineageOS/android_device_xiaomi_nuwa` @ `8e2b6ca4`
 - **Target device:** Xiaomi 13 Ultra (`ishtar` / `2304FPN6DC`), stock firmware `OS3.0.307.0.WMACNXM`
 - **Target ROM:** Evolution X 12.4 (Android 17, 64-bit only)
-- **Diff summary:** 9 atomic commits (`8e2b6ca4..40ea2fd`), `102 files changed, +4418 / -3390`
+- **Diff summary:** 11 functional commits (`8e2b6ca4..959c006`), `125 files changed, +5319 / -3390` (excluding this doc update)
 - **Verification:** Built and verified on device (Android 17 / Evolution X 12.4, SELinux Enforcing)
 
 ---
@@ -23,6 +23,8 @@ This document summarizes the functional differences between this device tree and
 | 7 | `7a058e6` | Media / Dolby | Support stock Dolby Vision Codec2 HEVC recording on Android 17 |
 | 8 | `3fe9b1d` | Thermal | Add scene-aware `Normal`/`MGAME` thermal controller and 5-stage GPU ceilings |
 | 9 | `40ea2fd` | Documentation | Rewrite `README.md` in LineageOS format and add `README_zh-CN.md` |
+| 10 | `e717a1e` | Display / AOD | Tune dark-room `config_dozeMinimumBrightness` (`5 -> 2`) to match OLED floor |
+| 11 | `959c006` | Touch / Edge | Add `IshtarEdgeTouch` curved-edge mistouch prevention app, `vendor_init` hook, and SELinux policy |
 
 ---
 
@@ -95,6 +97,16 @@ This document summarizes the functional differences between this device tree and
 ### 9. Documentation (`40ea2fd`)
 - Replaced bring-up notes with a LineageOS-style `README.md` (hardware spec table including 5500 mAh China replacement battery and `32MP` punch-hole front camera, plus concise tree overview) and added a linked Simplified Chinese translation (`README_zh-CN.md`).
 
+### 10. Dark-Room AOD Minimum Brightness Tuning (`e717a1e`)
+- Lowered `config_dozeMinimumBrightness` in `overlay/SystemUIOverlayIshtar/res/values/config.xml` from `5` (~18.5 nits) to `2` (~6.8 nits) so dark-room AOD stays legible without flashing noticeably brighter than normal low-brightness screen usage.
+
+### 11. Curved-Edge Mistouch Prevention (`959c006`)
+- **Why it differs:** `ishtar` has a curved OLED panel with ST FTS SPI touch firmware exposing hardware grip suppression (`grip_enable`, `grip_area`), which is disabled by default (`0`) and reset across `fts_resume_work` unless re-applied.
+- **Key changes:**
+  - **System settings app (`edgetouch/`):** Added `IshtarEdgeTouch` (`system_ext` privileged platform app, `android:supportsRtl="true"`, `android:persistent="false"` prefs) using Material 3 Expressive `MainSwitchPreference`, `SliderPreference` (20 / 30 / 45 / 60 px), top phone-outline preview, and an AOSP `BackGestureIndicatorView`-style real-edge translucent overlay preview while dragging. A persistent receiver listens for `ACTION_SCREEN_ON` / `ACTION_USER_PRESENT` and triggers `sys.ishtar.edgetouch.sync` after TP resume.
+  - **Init & SELinux (`edgetouch/init.ishtar.edgetouch.rc`, `sepolicy/`):** Follows the same Treble-compliant `system_restricted_prop` (`ishtar_edgetouch_prop`) + `vendor_init` pattern as `thermal/`. Labels ST FTS `grip_enable` and `grip_area` sysfs nodes as `vendor_sysfs_touch` in `sepolicy/vendor/genfs_contexts`, defaults to enabled (`1`) / `30` px on `boot`, and applies property changes without granting `system_app` direct vendor sysfs access.
+- **Reviewer notes:** Settings entry is wired into `display_settings.xml` (`Settings → Display → Display controls`, right next to High Touch Polling Rate) via `org.evolutionx.ishtar.edgetouch.SETTINGS`. The hardware `on boot` defaults and screen-on sync work independently even on pure upstream Settings.
+
 ---
 
 ## External Repository Dependencies
@@ -108,3 +120,4 @@ This document summarizes the functional differences between this device tree and
 | `frameworks/native` | `IshtarAlsFrameHint.cpp` reads `ro.surface_flinger.ishtar_als_frame_hint` for under-OLED CWB refresh |
 | `frameworks/av` | Base-layer thumbnail fallback for sequential Dolby Vision HEVC recordings |
 | `lineage-sdk` | Consumes `LineageResIshtar` dual-ALS overlay symbols (`config_brightness_useassistsensor`, `config_ishtarAmbient*`) |
+| `packages/apps/Settings` / `SettingsGoogle` | Optional entry in `res/xml/display_settings.xml` (`category_other`) launching `org.evolutionx.ishtar.edgetouch.SETTINGS` |
